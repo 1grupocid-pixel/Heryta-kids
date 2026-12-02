@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HERYTA KIDS — Portal Executivo &amp; Documentação (Heryta Solutions)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            heryta: {
+              navy: '#0F2942',
+              blue: '#1E40AF',
+              royal: '#2563EB',
+              sky: '#EFF6FF',
+              gold: '#D97706',
+              goldBright: '#F59E0B',
+              goldLight: '#FEF3C7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="bg-gradient-to-r from-heryta-navy via-heryta-blue to-heryta-navy text-white border-b-4 border-heryta-goldBright">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-heryta-goldBright/40 text-heryta-goldBright text-xs font-bold tracking-wide uppercase">
+            Heryta Solutions • Moçambique • Moeda: MZN / MT
+          </div>
+          <h1 class="mt-3 text-3xl sm:text-4xl font-black tracking-tight">
+            HERYTA <span class="text-heryta-goldBright">KIDS</span>
+          </h1>
+          <p class="mt-2 text-slate-200 max-w-2xl text-sm sm:text-base">
+            Plataforma SaaS Multi-Tenant para gestão de centros infantis, creches e infantários —
+            arquitectura técnica, módulos implementados, testes E2E, segurança e guias de operação.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-3">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-semibold transition">
+            Imprimir / Guardar PDF
+          </button>
+          <a href="#arquitectura" class="px-4 py-2.5 rounded-xl bg-heryta-goldBright hover:bg-heryta-gold text-heryta-navy text-sm font-bold shadow transition">
+            Ver Arquitectura &amp; Rotas
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+          <p class="text-xs text-slate-300 uppercase font-semibold">Perfis RBAC</p>
+          <p class="mt-1 text-2xl font-extrabold text-heryta-goldBright">6 Perfis</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">Superadmin, Director, Sec., Educ., Fin., Enc.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+          <p class="text-xs text-slate-300 uppercase font-semibold">Módulos Funcionais</p>
+          <p class="mt-1 text-2xl font-extrabold text-white">12 Domínios</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">Multi-tenant, Crianças, Diário, Finanças MZN...</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+          <p class="text-xs text-slate-300 uppercase font-semibold">Stack Principal</p>
+          <p class="mt-1 text-xl font-extrabold text-heryta-goldBright">NestJS + PG + React</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">TypeScript, Prisma, Tailwind CSS</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+          <p class="text-xs text-slate-300 uppercase font-semibold">Estado do Plano</p>
+          <p class="mt-1 text-2xl font-extrabold text-emerald-300">Pronto p/ Aceitação</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">Fases A a E concluídas</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="bg-heryta-goldLight border-l-4 border-heryta-gold p-4 rounded-xl text-sm text-amber-950">
+      <strong>Nota de Publicação:</strong> Esta página HTML estática pode ser publicada no <strong>GitHub Pages</strong> para apresentação executiva e documentação. A aplicação completa em produção requer o <strong>Backend (Node.js/NestJS)</strong> e a base de dados <strong>PostgreSQL 16</strong> alojados em serviços próprios com HTTPS, sem segredos, tokens ou dados reais de crianças no repositório.
+    </div>
+  </div>
+
+  <nav class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium">
+        <a href="#fases" class="px-3 py-1.5 rounded-lg bg-heryta-sky text-heryta-navy hover:bg-blue-100">Fases A–E</a>
+        <a href="#arquitectura" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Arquitectura &amp; Pastas</a>
+        <a href="#endpoints" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Endpoints &amp; Fluxos</a>
+        <a href="#testes" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Instalação &amp; Testes</a>
+        <a href="#seguranca" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Segurança &amp; Guias</a>
+      </div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Filtrar tópicos, rotas ou perfis..."
+        class="px-3.5 py-1.5 border border-slate-300 rounded-xl text-sm w-full md:w-72 focus:ring-2 focus:ring-heryta-royal focus:outline-none"
+      />
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <section id="fases" class="searchable-block space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-heryta-navy">1. Fases de Desenvolvimento e Validação</h2>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">5 / 5 Fases Estruturadas</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-heryta-navy shadow-sm">
+          <span class="text-xs font-bold text-heryta-gold uppercase">Fase A</span>
+          <h3 class="font-bold text-heryta-navy mt-1">Backend &amp; Rotas REST</h3>
+          <p class="text-xs text-slate-600 mt-2">Módulos NestJS, RBAC, isolamento multi-tenant via Prisma, PDF, Excel e adaptadores.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-heryta-royal shadow-sm">
+          <span class="text-xs font-bold text-heryta-gold uppercase">Fase B</span>
+          <h3 class="font-bold text-heryta-navy mt-1">Frontend Operacional</h3>
+          <p class="text-xs text-slate-600 mt-2">React + TypeScript + Tailwind com identidade Azul, Branco e Dourado e portais por perfil.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-heryta-navy shadow-sm">
+          <span class="text-xs font-bold text-heryta-gold uppercase">Fase C</span>
+          <h3 class="font-bold text-heryta-navy mt-1">Testes Automatizados</h3>
+          <p class="text-xs text-slate-600 mt-2">Suítes E2E de isolamento multi-tenant, bloqueio do Superadmin e ciclo financeiro em MZN.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-heryta-royal shadow-sm">
+          <span class="text-xs font-bold text-heryta-gold uppercase">Fase D</span>
+          <h3 class="font-bold text-heryta-navy mt-1">Documentação &amp; Guias</h3>
+          <p class="text-xs text-slate-600 mt-2">Instalação, publicação online, conformidade em Moçambique e manuais por perfil.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-heryta-goldBright shadow-sm">
+          <span class="text-xs font-bold text-heryta-gold uppercase">Fase E</span>
+          <h3 class="font-bold text-heryta-navy mt-1">Aceitação Final</h3>
+          <p class="text-xs text-slate-600 mt-2">Matriz de verificação de requisitos e roteiro de testes pré-comercialização.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="searchable-block grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-xl font-bold text-heryta-navy">2. Arquitectura Tecnológica</h2>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li><strong>Multi-Tenancy:</strong> Isolamento por <code>tenantId</code>, <code>AsyncLocalStorage</code>, <code>PrismaService.tenantClient</code>, <code>TenantGuard</code> e <code>RolesGuard</code>.</li>
+          <li><strong>Autenticação &amp; Sessões:</strong> Hashing com <code>argon2id</code>, Access Token + Refresh Token rotativo, recuperação de palavra-passe e <code>AuditInterceptor</code>.</li>
+          <li><strong>Finanças em Meticais (MZN):</strong> Campos <code>Decimal(12, 2)</code>, transacções ACID (<code>$transaction</code>), pagamentos parciais, recibos PDF e exportação Excel (<code>.xlsx</code>).</li>
+          <li><strong>Integrações Sem Simulação:</strong> Adaptadores M-Pesa (Vodacom MZ), e-Mola (Movitel MZ) e WhatsApp Cloud API bloqueados quando não configurados ou sem aprovação/credenciais.</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-heryta-navy">Estrutura do Repositório</h2>
+          <button onclick="copyText('treeCode', this)" class="no-print text-xs px-3 py-1 rounded-lg bg-heryta-sky text-heryta-navy font-semibold hover:bg-blue-100">
+            Copiar Árvore
+          </button>
+        </div>
+        <pre id="treeCode" class="bg-heryta-navy text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed">heryta-kids/
+├── docker-compose.yml
+├── .env.example
+├── docs/ (INSTALACAO, PUBLICACAO, SEGURANCA_PRIVACIDADE_MZ, GUIAS_UTILIZADOR)
+├── backend/
+│   ├── prisma/ (schema.prisma, seed.ts)
+│   ├── src/ (common/, modules/{auth,children,daily-care,pedagogy,finance,guardian-portal,superadmin,public-site,hr-inventory})
+│   └── test/ (tenant-isolation.e2e-spec.ts, app.e2e-spec.ts)
+└── frontend/
+    └── src/ (contexts/, services/, components/, pages/{auth,dashboard,children,daily-care,pedagogy,finance,public,modules-extra})</pre>
+      </div>
+    </section>
+
+    <section id="endpoints" class="searchable-block bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-heryta-navy">3. Principais Endpoints REST &amp; Controlo de Acesso</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="py-3 px-4">Módulo</th>
+              <th class="py-3 px-4">Rotas Principais (/api/v1)</th>
+              <th class="py-3 px-4">Perfis Autorizados</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Autenticação &amp; SaaS</td>
+              <td class="py-3 px-4 font-mono text-xs">/auth/login, /auth/refresh, /auth/register-tenant, /auth/forgot-password</td>
+              <td class="py-3 px-4 text-xs">Público / Todos os perfis autenticados</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Crianças &amp; Matrículas</td>
+              <td class="py-3 px-4 font-mono text-xs">GET/POST /children, GET /children/:id/sensitive, PATCH /children/:id/approve-preregistration</td>
+              <td class="py-3 px-4 text-xs">DIRECTOR, SECRETARY, EDUCATOR (leitura); SUPERADMIN bloqueado</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Diário &amp; Pedagogia</td>
+              <td class="py-3 px-4 font-mono text-xs">/daily-care/attendances, /daily-care/logs, /daily-care/incidents, /pedagogy/classrooms</td>
+              <td class="py-3 px-4 text-xs">DIRECTOR, SECRETARY, EDUCATOR</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Financeiro (MZN)</td>
+              <td class="py-3 px-4 font-mono text-xs">/finance/invoices, /finance/invoices/generate-monthly, /finance/payments, /finance/export/excel</td>
+              <td class="py-3 px-4 text-xs">DIRECTOR, FINANCE, SECRETARY (pagamentos)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Portal Encarregado &amp; Público</td>
+              <td class="py-3 px-4 font-mono text-xs">/guardian-portal/overview, /guardian-portal/messages, GET/POST /public/centers/:slug</td>
+              <td class="py-3 px-4 text-xs">GUARDIAN (portal) / Público (pré-inscrição)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-heryta-navy">Superadmin Heryta</td>
+              <td class="py-3 px-4 font-mono text-xs">/superadmin/stats, /superadmin/tenants, PATCH /superadmin/tenants/:id/status</td>
+              <td class="py-3 px-4 text-xs">SUPERADMIN (sem acesso directo a dados sensíveis das crianças)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="testes" class="searchable-block bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-heryta-navy">4. Comandos de Instalação, Seed e Testes E2E</h2>
+        <button onclick="copyText('cmdCode', this)" class="no-print text-xs px-3 py-1 rounded-lg bg-heryta-goldLight text-amber-900 font-semibold hover:bg-amber-200">
+          Copiar Comandos
+        </button>
+      </div>
+      <pre id="cmdCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed"># 1. Configurar ambiente (nunca commitar .env)
+cp .env.example .env
+
+# 2. Subir PostgreSQL 16 e preparar Prisma + Seed (planos MZN + Superadmin)
+docker compose up -d
+cd backend && npm install
+npx prisma generate
+npx prisma migrate dev --name init
+npx ts-node prisma/seed.ts
+
+# 3. Executar testes automatizados E2E (isolamento multi-tenant &amp; financeiro MZN)
+npm run test:e2e
+
+# 4. Iniciar Backend (porta 3333) e Frontend (porta 5173)
+npm run start:dev
+# Em outro terminal: cd ../frontend && npm install && npm run dev</pre>
+    </section>
+
+    <section id="seguranca" class="searchable-block grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+        <h2 class="text-xl font-bold text-heryta-navy">5. Segurança, Privacidade &amp; Conformidade (MZ)</h2>
+        <p class="text-sm text-slate-600">
+          Os dados de crianças e encarregados exigem isolamento estrito por instituição, consentimento parental,
+          armazenamento privado de ficheiros/fotografias, registo de auditoria e políticas de retenção/eliminação.
+          Antes da comercialização em Moçambique, realize <strong>revisão jurídica</strong> e obtenha credenciais/aprovação
+          dos provedores financeiros e de mensagens.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+        <h2 class="text-xl font-bold text-heryta-navy">6. Utilização por Perfil</h2>
+        <ul class="text-sm text-slate-700 space-y-1">
+          <li><strong>Superadmin:</strong> Gere centros, planos em MZN, estados de conta e suporte.</li>
+          <li><strong>Director / Secretaria:</strong> Gerem matrículas, salas, pré-inscrições, RH, stock e relatórios.</li>
+          <li><strong>Educador(a):</strong> Regista presenças, saídas identificadas, refeições, sestas e ocorrências.</li>
+          <li><strong>Financeiro / Encarregado:</strong> Cobranças/recibos/Excel em MZN; encarregado consulta e comunica.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-heryta-navy text-slate-300 py-6 mt-12 border-t-4 border-heryta-goldBright">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <span><strong>HERYTA KIDS</strong> — Desenvolvido pela <strong>Heryta Solutions</strong> • Moçambique</span>
+      <span>Moeda: Metical Moçambicano (MZN / MT) • Documentação Executiva para GitHub</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.searchable-block').forEach((block) => {
+        const text = block.textContent.toLowerCase();
+        block.style.display = !q || text.includes(q) ? '' : 'none';
+      });
+    });
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copiado!';
+        setTimeout(() => (btn.innerText = original), 1500);
+      });
+    }
+  </script>
+</body>
+</html>
